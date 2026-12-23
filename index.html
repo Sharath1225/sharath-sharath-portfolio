@@ -2,15 +2,43 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Sharath — Python & AI/ML Developer</title>
-  <meta name="description" content="Portfolio of Sharath — MCA student, BCA graduate, Python and AI/ML developer." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#020b16" />
+  <title>Sharath — Full-Stack Developer | Cyber Portfolio</title>
+  <meta name="description" content="Portfolio of Sharath, MCA student and developer focused on full-stack web development, Python, and AI/ML applications." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    /* First paint fallback: keep the home section visible while scripts initialize. */
+    #home .reveal { opacity: 1; transform: none; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+  <style>
+    /* Keep the home page visible if the intro animation or JavaScript fails. */
+    #home { position: relative; min-height: 100vh; visibility: visible; }
+    #home .reveal { opacity: 1; transform: none; }
+    .bg-svg { position: fixed; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; user-select: none; z-index: 0; overflow: hidden; }
+    .bg-svg--mesh { opacity: 1; }
+    .bg-svg--circuit { opacity: .55; }
+    .bg-svg--stream { opacity: .65; }
+    .bg-svg--iso { opacity: .25; }
+    .bg-svg--radar { opacity: .35; }
+    .bg-svg--waves { opacity: .3; }
+    @media (max-width: 768px) { .bg-svg--circuit, .bg-svg--radar, .bg-svg--iso { opacity: .12; } .bg-svg--stream { opacity: .3; } .bg-svg--waves { opacity: .18; } }
+  </style>
+  <script>
+    /* Failsafe: remove a stuck intro overlay even if script.js errors. */
+    window.setTimeout(function () {
+      var loader = document.getElementById('jarvisLoader');
+      if (loader) loader.remove();
+      if (document.body) document.body.classList.remove('loading');
+    }, 2200);
+  </script>
   <noscript>
-  <style>.jarvis-loader { display: none !important; } body.loading { overflow: auto; }</style>
+    <style>.jarvis-loader { display: none !important; } body.loading { overflow: auto; }</style>
   </noscript>
 </head>
 <body class="loading">
@@ -90,7 +118,7 @@
      ============================================================ -->
 
 <!-- 1. Animated mesh gradient -->
-<svg class="bg-svg bg-svg--mesh" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+<svg class="bg-svg bg-svg--mesh" aria-hidden="true" width="100%" height="100%" viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMid slice">
   <defs>
     <radialGradient id="meshA" cx="20%" cy="20%" r="60%">
       <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18"/>
@@ -111,7 +139,7 @@
 </svg>
 
 <!-- 2. Circuit board traces -->
-<svg class="bg-svg bg-svg--circuit" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+<svg class="bg-svg bg-svg--circuit" aria-hidden="true" width="100%" height="100%" viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMid slice">
   <g class="circuit-traces">
     <path d="M0 120 H320 L360 160 H720 L760 120 H1200" class="trace"/>
     <path d="M0 280 H180 L220 240 H540 L580 280 H900 L940 240 H1200" class="trace trace--d1"/>
@@ -133,7 +161,7 @@
 </svg>
 
 <!-- 3. Data stream particles -->
-<svg class="bg-svg bg-svg--stream" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+<svg class="bg-svg bg-svg--stream" aria-hidden="true" width="100%" height="100%" viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMid slice">
   <g class="stream-dots">
     <circle cx="80"  cy="0" r="2" class="stream-dot" style="--dur:7s;  --delay:0s;"/>
     <circle cx="180" cy="0" r="1.5" class="stream-dot" style="--dur:9s;  --delay:1.2s;"/>
@@ -151,7 +179,7 @@
 </svg>
 
 <!-- 4. Isometric grid floor -->
-<svg class="bg-svg bg-svg--iso" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
+<svg class="bg-svg bg-svg--iso" aria-hidden="true" width="100%" height="100%" viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMax slice">
   <defs>
     <pattern id="isoPattern" width="80" height="46.188" patternUnits="userSpaceOnUse">
       <path d="M0 23.094 L40 0 L80 23.094 L40 46.188 Z"
@@ -164,7 +192,7 @@
 </svg>
 
 <!-- 5. Radar sweep -->
-<svg class="bg-svg bg-svg--radar" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+<svg class="bg-svg bg-svg--radar" aria-hidden="true" width="100%" height="100%" viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMid slice">
   <defs>
     <linearGradient id="radarSweep" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
@@ -181,7 +209,7 @@
 </svg>
 
 <!-- 6. Layered wave field -->
-<svg class="bg-svg bg-svg--waves" aria-hidden="true" preserveAspectRatio="none">
+<svg class="bg-svg bg-svg--waves" aria-hidden="true" width="100%" height="100%" viewBox="0 0 1200 800" preserveAspectRatio="none">
   <path class="wave wave-1"
         d="M0 400 C200 380, 400 420, 600 400 S1000 380, 1200 400 L1200 800 L0 800 Z"/>
   <path class="wave wave-2"
@@ -254,14 +282,43 @@
 
   <!-- NAV -->
   <header class="nav" id="nav">
-    <a href="#home" class="nav__logo">👨‍💻<span>.</span></a>
-    <nav class="nav__links" id="navLinks">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <a href="#home" class="nav__logo"><span class="brand-mark" aria-hidden="true"></span><span class="brand-word">👨‍💻<span class="brand-dot">.</span></span></a>
+      <nav class="nav__links" id="navLinks">
+        <a href="#home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-8h6v8"/></svg>
+          <span>Home</span>
+        </a>
+
+        <a href="#about">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
+          <span>About</span>
+        </a>
+
+        <a href="#skills">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 4-4 16"/></svg>
+          <span>Skills</span>
+        </a>
+
+        <a href="#projects">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h4"/></svg>
+          <span>Projects</span>
+        </a>
+
+        <a href="#education">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 10 10-6 10 6-10 6-10-6Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></svg>
+          <span>Education</span>
+        </a>
+
+        <a href="#certificates">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M8 7h8M8 11h5"/><path d="m9 17-1 5 4-2 4 2-1-5"/></svg>
+          <span>Certificates</span>
+        </a>
+
+        <a href="#contact">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <span>Contact</span>
+        </a>
+      </nav>
       <div class="nav__right">
       <a href="SHARATH_SHARATH.pdf" download="Sharath_Resume.pdf" class="nav__resume" aria-label="Download resume">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -283,96 +340,86 @@
     <div class="hero__inner">
       <div class="hero__left">
         <div class="hero__status reveal">
-          <span class="dot"></span> Available for opportunities
+          <span class="dot"></span> OPEN TO OPPORTUNITIES
         </div>
-        <p class="hero__eyebrow reveal">Hello, I'm</p>
-        <h1 class="hero__name reveal">Sharath</h1>
-        <h2 class="hero__role reveal">
-          <span id="typed"></span><span class="cursor">|</span>
-        </h2>
+        <p class="hero__eyebrow reveal">MCA STUDENT · DEVELOPER · BUILDER</p>
+        <div class="poster-heading reveal" aria-label="Full-stack developer building what’s next">
+          <div class="poster-side-note"><span class="poster-side-label">CURRENTLY EXPLORING</span><strong>FULL-STACK</strong><strong>PYTHON + AI</strong><strong>REAL-WORLD</strong><strong>SOLUTIONS</strong></div>
+        </div>
+        <h2 class="hero__role reveal"><span class="role-prefix">I BUILD WITH</span> <span id="typed"></span><span class="cursor">_</span></h2>
         <p class="hero__tagline reveal">
-          MCA student and BCA graduate building end-to-end AI applications —
-          from deep learning models to the web interface that serves them.
+          I’m Sharath, an MCA student and developer crafting modern web experiences and practical AI-powered applications.
         </p>
         <div class="hero__actions reveal">
-          <a href="#projects" class="btn btn--primary">View Work <span>→</span></a>
-          <a href="#contact" class="btn btn--ghost">Get in Touch</a>
+          <a href="#projects" class="btn btn--primary">EXPLORE MY WORK <span>↗</span></a>
+          <a href="#contact" class="btn btn--ghost">LET’S CONNECT <span>↗</span></a>
         </div>
         <div class="hero__meta reveal">
-          <span>📍 Bengaluru, India</span>
-          <span>✉️ sharathdevadiga130@gmail.com</span>
+          <span>BENGALURU, INDIA</span>
+          <br>
+          <span>sharathdevadiga130@GMAIL.COM</span>
         </div>
       </div>
 
       <div class="hero__right reveal">
-        <figure class="dev-svg" role="img" aria-label="Animated terminal showing a Python session for Sharath">
-          <svg viewBox="0 0 520 340" class="dev-svg__svg" aria-hidden="true">
+        <figure class="dev-illustration" role="img" aria-label="Cinematic cyber workstation with code monitors and futuristic data displays">
+          <svg viewBox="0 0 620 520" class="dev-illustration__svg" aria-hidden="true">
             <defs>
-              <linearGradient id="dsScan" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stop-color="#38bdf8" stop-opacity="0"/>
-                <stop offset=".5" stop-color="#38bdf8" stop-opacity=".14"/>
-                <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
-              </linearGradient>
-              <clipPath id="dsFrame">
-                <rect x="1" y="1" width="518" height="338" rx="14"/>
-              </clipPath>
+              <linearGradient id="lapScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2a5ff"/><stop offset=".48" stop-color="#a78bfa"/><stop offset="1" stop-color="#5d6df5"/></linearGradient>
+              <linearGradient id="lapBase" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5b6ff"/><stop offset=".5" stop-color="#a66bdf"/><stop offset="1" stop-color="#5a4da8"/></linearGradient>
+              <linearGradient id="platform" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#343b61"/><stop offset="1" stop-color="#12172d"/></linearGradient>
+              <linearGradient id="cyanEdge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7e66ff"/><stop offset="1" stop-color="#55e5ee"/></linearGradient>
+              <filter id="softGlow"><feGaussianBlur stdDeviation="18"/></filter>
             </defs>
-
-            <g clip-path="url(#dsFrame)">
-              <rect x="1" y="1" width="518" height="338" rx="14" class="ds-bg"/>
-              <rect x="1" y="1" width="518" height="44" class="ds-titlebar"/>
-              <line x1="1" y1="45" x2="519" y2="45" class="ds-divider"/>
-              <circle cx="26" cy="23" r="5" class="ds-dot ds-dot--r"/>
-              <circle cx="46" cy="23" r="5" class="ds-dot ds-dot--y"/>
-              <circle cx="66" cy="23" r="5" class="ds-dot ds-dot--g"/>
-              <text x="498" y="27" class="ds-file">sharath.py</text>
-
-              <g class="ds-line" style="--t:1.20s">
-                <text x="34" y="84" class="ds-num">1</text>
-                <text x="54" y="84" class="ds-code"><tspan class="k">from</tspan> flask <tspan class="k">import</tspan> <tspan class="dec">Flask</tspan></text>
-              </g>
-              <g class="ds-line" style="--t:1.62s">
-                <text x="34" y="108" class="ds-num">2</text>
-                <text x="54" y="108" class="ds-code"><tspan class="k">import</tspan> <tspan class="dec">torch</tspan></text>
-              </g>
-              <g class="ds-line" style="--t:2.04s">
-                <text x="34" y="132" class="ds-num">3</text>
-                <text x="54" y="132" class="ds-code"><tspan class="cm"># load model</tspan></text>
-              </g>
-              <g class="ds-line" style="--t:2.46s">
-                <text x="34" y="156" class="ds-num">4</text>
-                <text x="54" y="156" class="ds-code">app = <tspan class="dec">Flask</tspan>(__name__)</text>
-              </g>
-              <g class="ds-line" style="--t:2.88s">
-                <text x="34" y="180" class="ds-num">5</text>
-                <text x="54" y="180" class="ds-code">model = torch.load(<tspan class="s">"lung.pt"</tspan>)</text>
-              </g>
-              <g class="ds-line" style="--t:3.30s">
-                <text x="34" y="204" class="ds-num">6</text>
-                <text x="54" y="204" class="ds-code"><tspan class="fn">@app.route</tspan>(<tspan class="s">"/predict"</tspan>)</text>
-              </g>
-              <g class="ds-line" style="--t:3.72s">
-                <text x="34" y="228" class="ds-num">7</text>
-                <text x="54" y="228" class="ds-code"><tspan class="k">def</tspan> <tspan class="fn">predict</tspan>(): ...</text>
-              </g>
-
-              <rect x="0" y="-60" width="520" height="60" fill="url(#dsScan)" class="ds-scan"/>
-
-              <text x="34" y="300" class="ds-num">$</text>
-              <text x="54" y="300" class="ds-code">python sharath.py</text>
-              <rect x="186" y="286" width="9" height="17" rx="2" class="ds-cursor"/>
-
-              <circle cx="458" cy="318" r="3.5" class="ds-status-dot"/>
-              <text x="470" y="322" class="ds-status">online</text>
+            <ellipse cx="315" cy="385" rx="210" ry="70" fill="#7e5bff" opacity=".18" filter="url(#softGlow)"/>
+            <g class="float-chip float-chip--one"><circle cx="160" cy="130" r="24" fill="#1a203b" stroke="#a88bff" stroke-width="2"/><path d="M151 130h18m-9-9v18" stroke="#ff9ccf" stroke-width="3" stroke-linecap="round"/></g>
+            <g class="float-chip float-chip--two"><circle cx="468" cy="170" r="22" fill="#171b31" stroke="#ff83bd" stroke-width="2"/><path d="M458 164l10 6-10 6m13-12v12" fill="none" stroke="#ffb4dc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+            <g class="float-chip float-chip--three"><circle cx="455" cy="300" r="17" fill="#20213f" stroke="#5de7e5" stroke-width="2"/><path d="M448 300l5 5 9-11" fill="none" stroke="#9bfff6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+            <!-- floating stack -->
+            <g class="platform-float">
+              <path d="M95 350 306 239 531 352 316 469Z" fill="#080b18" opacity=".65"/>
+              <path d="M92 326 307 211 531 325 316 443Z" fill="url(#platform)" stroke="#3e4773" stroke-width="2"/>
+              <path d="M92 326 316 443 316 458 92 341Z" fill="#171b35"/>
+              <path d="M316 443 531 325 531 341 316 458Z" fill="#252448"/>
+              <path d="M115 327 307 225 508 327 316 430Z" fill="none" stroke="url(#cyanEdge)" stroke-width="3" opacity=".9"/>
+              <path d="M153 328 306 247 464 328 312 409Z" fill="#202644" stroke="#635da7" stroke-width="1.5"/>
+              <path d="M181 328 306 263 435 328 310 393Z" fill="#151b31" stroke="#5d668d" stroke-width="1"/>
+              <g stroke="#7b83b3" stroke-width="1" opacity=".7"><path d="m208 328 101-53m-76 67 101-54m-77 67 101-54m-76 68 101-54"/><path d="m255 302 129 65m-153-52 129 65m-153-52 129 65"/></g>
+              <path d="M275 415 316 437 359 414" fill="none" stroke="#61e9ef" stroke-width="3" stroke-linecap="round"/>
             </g>
+            <!-- laptop screen -->
+            <g class="laptop-float">
+              <path d="M230 105 378 26 470 74 322 153Z" fill="#0a0d1c" stroke="#6b5cbb" stroke-width="3"/>
+              <path d="M239 105 378 32 460 74 321 147Z" fill="url(#lapScreen)"/>
+              <path d="M253 104 378 39 446 74 321 139Z" fill="#c8a6ff" opacity=".6"/>
+              <path d="M255 104 378 40 378 99 321 130Z" fill="#fff" opacity=".12"/>
+              <path d="M321 147 470 74 468 180 323 258Z" fill="#151a32" stroke="#7c6fd0" stroke-width="2"/>
+              <path d="M331 151 460 87 458 171 333 237Z" fill="#a38aff"/>
+              <path d="M344 157 447 105 445 160 346 212Z" fill="#d4b7ff" opacity=".75"/>
+              <path d="M321 258 468 180 520 216 372 298Z" fill="url(#lapBase)" stroke="#bba4ff" stroke-width="2"/>
+              <path d="M372 298 520 216 520 229 372 311Z" fill="#433b83"/>
+              <path d="M321 258 372 298 372 311 321 271Z" fill="#5a4c9c"/>
+              <path d="M343 260 467 194 494 211 370 277Z" fill="#252947" opacity=".9"/>
+              <g stroke="#b8b0ff" stroke-width="1.4" opacity=".8"><path d="m354 258 107-57m-94 65 107-57m-93 65 107-57m-92 65 107-57"/></g>
+              <path d="M390 289 437 264" stroke="#61e9ef" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g class="float-chip float-chip--four"><rect x="128" y="242" width="55" height="36" rx="8" fill="#171d36" stroke="#7b70ce" transform="rotate(-27 155 260)"/><path d="m145 260 7 7 14-16" fill="none" stroke="#75eee8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+            <g class="sparkles" fill="#f5d9ff"><circle cx="207" cy="190" r="3"/><circle cx="490" cy="265" r="3"/><circle cx="410" cy="112" r="2.5"/><circle cx="190" cy="315" r="2"/><path d="M510 118v12m-6-6h12M115 185v10m-5-5h10" stroke="#f5d9ff" stroke-width="2" stroke-linecap="round"/></g>
           </svg>
+          <span class="illustration-caption"><span class="caption-dot"></span> DESIGN · DEVELOP · DEPLOY</span>
         </figure>
       </div>
     </div>
   </section>
 
+  <div class="expertise-strip" aria-label="Areas of focus">
+    <div><span class="expertise-icon">⌘</span><span>Full-Stack Development</span></div>
+    <div><span class="expertise-icon">◉</span><span>Python &amp; AI/ML</span></div>
+    <div><span class="expertise-icon">◈</span><span>Creative Problem Solving</span></div>
+  </div>
+
   <!-- ABOUT -->
-  <section class="section" id="about">
+  <section class="section about-section" id="about">
     <div class="container">
       <p class="section__label reveal">01 — About</p>
       <h2 class="section__title reveal">Profile</h2>
@@ -396,6 +443,7 @@
       </div>
     </div>
   </section>
+</section>
 
   <!-- SKILLS -->
   <section class="section section--alt" id="skills">
@@ -632,11 +680,19 @@
         </div>
       </div>
 
-      <div class="certs-head reveal">
-        <p class="section__label">Certificates</p>
-        <h3 class="certs-title">Credentials</h3>
-      </div>
 
+    </div>
+  </section>
+
+
+
+  <!-- CERTIFICATES -->
+  <section class="section section--alt" id="certificates">
+    <div class="container">
+      <p class="section__label reveal">05 — Certificates</p>
+      <h2 class="section__title reveal">Professional Learning</h2>
+      <p class="contact__text reveal">A selection of professional learning and verified credentials.</p>
+      
       <div class="cert-carousel reveal" id="certCarousel" aria-roledescription="carousel" aria-label="Certificates">
         <div class="cert-carousel__viewport">
           <div class="cert-carousel__track" id="certTrack">
@@ -713,25 +769,56 @@
     </div>
   </section>
 
-  <!-- CONTACT -->
+    <!-- CONTACT -->
   <section class="section" id="contact">
     <div class="container contact">
-      <p class="section__label reveal">05 — Contact</p>
+      <p class="section__label reveal">06 — Contact</p>
       <h2 class="section__title reveal">Let's work together</h2>
       <p class="contact__text reveal">
         I'm currently looking for opportunities to apply my skills, gain practical
         experience, and contribute to real software solutions.
       </p>
-      <div class="contact__links reveal">
-        <a href="mailto:sharathdevadiga130@gmail.com" class="btn btn--primary">✉️ Email Me</a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn btn--ghost">LinkedIn</a>
-        <a href="https://github.com" target="_blank" rel="noopener" class="btn btn--ghost">GitHub</a>
+            
+      <div class="bottom-socials">
+
+          <!-- GitHub -->
+          <a href="https://github.com/YOUR_USERNAME"
+            target="_blank" rel="noopener noreferrer"
+            aria-label="GitHub" title="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor"
+                      d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.76 2.03 3.08 1.55.1-.73.4-1.22.7-1.5-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.1-1.45 3.04-1.15 3.04-1.15.61 1.54.23 2.67.12 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.1 5.52.4.35.75 1.02.75 2.06V22c0 .29.2.63.76.52A11.1 11.1 0 0 0 12 .9Z"/>
+              </svg>
+          </a>
+
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/in/YOUR_USERNAME/"
+            target="_blank" rel="noopener noreferrer"
+            aria-label="LinkedIn" title="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor"
+                      d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.9H4.96V9.33h2.97v9.57ZM6.44 8.02a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44ZM19.04 18.9h-2.97v-4.66c0-1.11-.02-2.53-1.54-2.53-1.54 0-1.78 1.2-1.78 2.45v4.74H9.78V9.33h2.85v1.31h.04c.4-.75 1.37-1.54 2.82-1.54 3.01 0 3.55 1.98 3.55 4.56v5.24Z"/>
+              </svg>
+          </a>
+
+          <!-- Email -->
+          <a href="mailto:sharathdevadiga130@gmail.com"
+            aria-label="Email" title="Email">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="none" stroke="currentColor"
+                      stroke-width="1.8" stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M3 5.5h18v13H3z M3.5 6l8.5 7 8.5-7"/>
+              </svg>
+          </a>
+
       </div>
+
     </div>
   </section>
 
   <footer class="footer">
-    <p>© <span id="year"></span> Sharath · Built with HTML &amp; CSS</p>
+    <p>© <span id="year"></span> Sharath · Portfolio</p>
   </footer>
 
   <!-- COMMAND PALETTE -->
