@@ -1,10 +1,20 @@
 // ============================================================
+// Start at the Home section on a normal fresh visit. Preserve explicit #section links.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (!window.location.hash) {
+  window.addEventListener('pageshow', () => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, { once: true });
+}
+
 // NAV — sticky border on scroll
 // ============================================================
 const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 20);
-});
+if (nav) {
+  const updateNav = () => nav.classList.toggle('scrolled', window.scrollY > 20);
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+}
 
 // ============================================================
 // MOBILE MENU
@@ -12,17 +22,21 @@ window.addEventListener('scroll', () => {
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
 
-navToggle.addEventListener('click', () => {
-  const open = navLinks.classList.toggle('open');
-  navToggle.setAttribute('aria-expanded', String(open));
-});
-
-navLinks.addEventListener('click', (e) => {
-  if (e.target.tagName === 'A') {
+if (navToggle && navLinks) {
+  const closeMobileMenu = () => {
     navLinks.classList.remove('open');
     navToggle.setAttribute('aria-expanded', 'false');
-  }
-});
+  };
+  navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(open));
+  });
+  navLinks.addEventListener('click', (e) => {
+    if (e.target.closest('a')) closeMobileMenu();
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMobileMenu(); });
+  window.addEventListener('resize', () => { if (window.innerWidth > 834) closeMobileMenu(); });
+}
 
 // ============================================================
 // TYPING EFFECT
@@ -37,6 +51,7 @@ const typedEl = document.getElementById('typed');
 let roleIndex = 0, charIndex = 0, deleting = false;
 
 function type() {
+  if (!typedEl) return;
   const current = roles[roleIndex];
   if (!deleting) {
     typedEl.textContent = current.slice(0, ++charIndex);
@@ -60,16 +75,16 @@ type();
 // SCROLL REVEAL
 // ============================================================
 const revealEls = document.querySelectorAll('.reveal');
-const observer = new IntersectionObserver((entries) => {
+const observer = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
       entry.target.classList.add('in');
       observer.unobserve(entry.target);
     }
   });
-}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }) : null;
 
-revealEls.forEach((el) => observer.observe(el));
+revealEls.forEach((el) => { if (observer) observer.observe(el); else el.classList.add('in'); });
 
 document.querySelectorAll('.project.reveal').forEach((el, i) => {
   el.style.transitionDelay = `${i * 80}ms`;
@@ -78,7 +93,8 @@ document.querySelectorAll('.project.reveal').forEach((el, i) => {
 // ============================================================
 // YEAR
 // ============================================================
-document.getElementById('year').textContent = new Date().getFullYear();
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 // ============================================================
 // NEURAL NETWORK HERO BACKGROUND
@@ -867,6 +883,50 @@ const IS_TOUCH =
 })();
 
 // ============================================================
+
+
+// ============================================================
+// SUBTLE POINTER PARALLAX FOR THE SVG BACKGROUND
+// Disabled on touch devices and when reduced motion is preferred.
+// ============================================================
+(function () {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (reduceMotion || !finePointer) return;
+
+  const layers = Array.from(document.querySelectorAll('.bg-svg'));
+  if (!layers.length) return;
+  let frame = 0;
+  let targetX = 0, targetY = 0;
+  let currentX = 0, currentY = 0;
+
+  window.addEventListener('pointermove', (event) => {
+    targetX = (event.clientX / Math.max(window.innerWidth, 1) - 0.5) * 10;
+    targetY = (event.clientY / Math.max(window.innerHeight, 1) - 0.5) * 8;
+    if (!frame) frame = requestAnimationFrame(renderParallax);
+  }, { passive: true });
+
+  window.addEventListener('pointerleave', () => {
+    targetX = 0;
+    targetY = 0;
+    if (!frame) frame = requestAnimationFrame(renderParallax);
+  }, { passive: true });
+
+  function renderParallax() {
+    frame = 0;
+    currentX += (targetX - currentX) * 0.055;
+    currentY += (targetY - currentY) * 0.055;
+    layers.forEach((layer, index) => {
+      const depth = (index + 1) * 0.12;
+      layer.style.setProperty('--bg-shift-x', `${(currentX * depth).toFixed(2)}px`);
+      layer.style.setProperty('--bg-shift-y', `${(currentY * depth).toFixed(2)}px`);
+    });
+    if (Math.abs(targetX - currentX) > 0.08 || Math.abs(targetY - currentY) > 0.08) {
+      frame = requestAnimationFrame(renderParallax);
+    }
+  }
+})();
+
 // JARVIS LOADER
 // ============================================================
 (function () {
@@ -887,7 +947,7 @@ const IS_TOUCH =
   ];
 
   const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const MIN_DURATION = RM ? 200 : 5000;
+    const MIN_DURATION = RM ? 100 : 900;
   const startTime = Date.now();
 
   let pageLoaded = document.readyState === 'complete';
@@ -898,13 +958,13 @@ const IS_TOUCH =
     window.addEventListener('load', () => { pageLoaded = true; }, { once: true });
   }
 
-  // Failsafe — force unlock after 6s no matter what
+  // Failsafe — always uncover the home page quickly
   setTimeout(() => {
     if (!done) {
       done = true;
       finishLoader();
     }
-  }, 6000);
+  }, 1800);
 
   function tick() {
     if (done) return;
@@ -949,6 +1009,7 @@ const IS_TOUCH =
   function finishLoader() {
     loader.classList.add('done');
     document.body.classList.remove('loading');
+    document.getElementById('home')?.classList.add('home-ready');
     setTimeout(() => {
       if (loader.parentNode) loader.remove();
     }, 1000);
