@@ -10,325 +10,76 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <style>
-    /* First paint fallback: keep the home section visible while scripts initialize. */
-    #home .reveal { opacity: 1; transform: none; }
-    html { scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  </style>
-  <style>
-    /* Keep the home page visible if the intro animation or JavaScript fails. */
-    #home { position: relative; min-height: 100vh; visibility: visible; }
-    #home .reveal { opacity: 1; transform: none; }
-    .bg-svg { position: fixed; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; user-select: none; z-index: 0; overflow: hidden; }
-    .bg-svg--mesh { opacity: 1; }
-    .bg-svg--circuit { opacity: .55; }
-    .bg-svg--stream { opacity: .65; }
-    .bg-svg--iso { opacity: .25; }
-    .bg-svg--radar { opacity: .35; }
-    .bg-svg--waves { opacity: .3; }
-    @media (max-width: 768px) { .bg-svg--circuit, .bg-svg--radar, .bg-svg--iso { opacity: .12; } .bg-svg--stream { opacity: .3; } .bg-svg--waves { opacity: .18; } }
-  </style>
-  <script>
-    /* Failsafe: remove a stuck intro overlay even if script.js errors. */
-    window.setTimeout(function () {
-      var loader = document.getElementById('jarvisLoader');
-      if (loader) loader.remove();
-      if (document.body) document.body.classList.remove('loading');
-    }, 2200);
-  </script>
   <noscript>
     <style>.jarvis-loader { display: none !important; } body.loading { overflow: auto; }</style>
   </noscript>
 </head>
 <body class="loading">
+
   <!-- JARVIS LOADER -->
-<div class="jarvis-loader" id="jarvisLoader" aria-hidden="true">
-  <div class="jl-stage">
-    <svg class="jl-svg" viewBox="0 0 400 400">
-      <defs>
-        <radialGradient id="jlCoreGrad">
-          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.95"/>
-          <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.35"/>
-          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-
-      <!-- Outer tick ring (slow CW) -->
-      <g class="jl-rotate jl-rotate--slow">
-        <circle cx="200" cy="200" r="180" fill="none"
-                stroke="#38bdf8" stroke-width="1"
-                stroke-dasharray="2 10" opacity="0.4"/>
-      </g>
-
-      <!-- Mid arc 1 (fast CCW) -->
-      <g class="jl-rotate jl-rotate--ccw">
-        <circle cx="200" cy="200" r="150" fill="none"
-                stroke="#38bdf8" stroke-width="2"
-                stroke-dasharray="283 659"
-                stroke-linecap="round" opacity="0.85"/>
-      </g>
-
-      <!-- Mid arc 2 (CW) -->
-      <g class="jl-rotate jl-rotate--cw">
-        <circle cx="200" cy="200" r="125" fill="none"
-                stroke="#22d3ee" stroke-width="1.5"
-                stroke-dasharray="157 628"
-                stroke-linecap="round" opacity="0.75"/>
-      </g>
-
-      <!-- Inner double arc (very fast CCW) -->
-      <g class="jl-rotate jl-rotate--fast">
-        <circle cx="200" cy="200" r="95" fill="none"
-                stroke="#38bdf8" stroke-width="3"
-                stroke-dasharray="90 507" stroke-dashoffset="0"
-                stroke-linecap="round"/>
-        <circle cx="200" cy="200" r="95" fill="none"
-                stroke="#38bdf8" stroke-width="3"
-                stroke-dasharray="90 507" stroke-dashoffset="298.5"
-                stroke-linecap="round"/>
-      </g>
-
-      <!-- Core -->
-      <circle cx="200" cy="200" r="70" fill="url(#jlCoreGrad)" class="jl-core"/>
-      <circle cx="200" cy="200" r="45" fill="none"
-              stroke="#38bdf8" stroke-width="1.5"
-              class="jl-core-pulse" opacity="0.8"/>
-      <circle cx="200" cy="200" r="20" fill="#38bdf8" class="jl-core-center"/>
-    </svg>
-
-    <div class="jl-text">
-      <div class="jl-brand">S.H.A.R.A.T.H</div>
-      <div class="jl-status" id="jlStatus">Initializing systems...</div>
-      <div class="jl-percent" id="jlPercent">0%</div>
+  <div class="jarvis-loader" id="jarvisLoader" aria-hidden="true">
+    <div class="jl-stage">
+      <svg class="jl-svg" viewBox="0 0 400 400">
+        <defs>
+          <radialGradient id="jlCoreGrad">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.95"/>
+            <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g class="jl-rotate jl-rotate--slow">
+          <circle cx="200" cy="200" r="180" fill="none" stroke="#38bdf8" stroke-width="1" stroke-dasharray="2 10" opacity="0.4"/>
+        </g>
+        <g class="jl-rotate jl-rotate--ccw">
+          <circle cx="200" cy="200" r="150" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="283 659" stroke-linecap="round" opacity="0.85"/>
+        </g>
+        <g class="jl-rotate jl-rotate--cw">
+          <circle cx="200" cy="200" r="125" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="157 628" stroke-linecap="round" opacity="0.75"/>
+        </g>
+        <g class="jl-rotate jl-rotate--fast">
+          <circle cx="200" cy="200" r="95" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="90 507" stroke-dashoffset="0" stroke-linecap="round"/>
+          <circle cx="200" cy="200" r="95" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="90 507" stroke-dashoffset="298.5" stroke-linecap="round"/>
+        </g>
+        <circle cx="200" cy="200" r="70" fill="url(#jlCoreGrad)" class="jl-core"/>
+        <circle cx="200" cy="200" r="45" fill="none" stroke="#38bdf8" stroke-width="1.5" class="jl-core-pulse" opacity="0.8"/>
+        <circle cx="200" cy="200" r="20" fill="#38bdf8" class="jl-core-center"/>
+      </svg>
+      <div class="jl-text">
+        <div class="jl-brand">S.H.A.R.A.T.H</div>
+        <div class="jl-status" id="jlStatus">Initializing systems...</div>
+        <div class="jl-percent" id="jlPercent">0%</div>
+      </div>
     </div>
+    <div class="jl-progress"><div class="jl-progress-bar" id="jlBar"></div></div>
   </div>
 
-  <div class="jl-progress">
-    <div class="jl-progress-bar" id="jlBar"></div>
-  </div>
-  </div>
-  <!-- GLOBAL BACKGROUND LAYERS -->
+  <!-- BACKGROUND LAYERS (subtle) -->
   <div class="bg-layer bg-layer--grid" aria-hidden="true"></div>
   <div class="bg-layer bg-layer--glow" aria-hidden="true"></div>
   <div class="bg-layer bg-layer--noise" aria-hidden="true"></div>
 
-  <!-- ============================================================
-     SVG BACKGROUND LAYERS
-     ============================================================ -->
-
-<!-- 1. Animated mesh gradient -->
-<svg class="bg-svg bg-svg--mesh" aria-hidden="true" width="100%" height="100%" viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMid slice">
-  <defs>
-    <radialGradient id="meshA" cx="20%" cy="20%" r="60%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="meshB" cx="80%" cy="70%" r="55%">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="meshC" cx="50%" cy="100%" r="60%">
-      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="100%" height="100%" fill="url(#meshA)" class="mesh-a"/>
-  <rect width="100%" height="100%" fill="url(#meshB)" class="mesh-b"/>
-  <rect width="100%" height="100%" fill="url(#meshC)" class="mesh-c"/>
-</svg>
-
-<!-- 2. Circuit board traces -->
-<svg class="bg-svg bg-svg--circuit" aria-hidden="true" width="100%" height="100%" viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMid slice">
-  <g class="circuit-traces">
-    <path d="M0 120 H320 L360 160 H720 L760 120 H1200" class="trace"/>
-    <path d="M0 280 H180 L220 240 H540 L580 280 H900 L940 240 H1200" class="trace trace--d1"/>
-    <path d="M0 440 H420 L460 400 H760 L800 440 H1200" class="trace trace--d2"/>
-    <path d="M0 600 H260 L300 640 H680 L720 600 H1200" class="trace trace--d3"/>
-    <path d="M0 760 H520 L560 800 H900 L940 760 H1200" class="trace trace--d1"/>
-    <path d="M0 920 H340 L380 880 H740 L780 920 H1200" class="trace trace--d2"/>
-    <circle cx="320" cy="120" r="4" class="trace-node"/>
-    <circle cx="760" cy="120" r="4" class="trace-node"/>
-    <circle cx="540" cy="280" r="4" class="trace-node"/>
-    <circle cx="900" cy="280" r="4" class="trace-node"/>
-    <circle cx="460" cy="440" r="4" class="trace-node"/>
-    <circle cx="300" cy="640" r="4" class="trace-node"/>
-    <circle cx="720" cy="600" r="4" class="trace-node"/>
-    <circle cx="560" cy="800" r="4" class="trace-node"/>
-    <circle cx="380" cy="880" r="4" class="trace-node"/>
-    <circle cx="780" cy="920" r="4" class="trace-node"/>
-  </g>
-</svg>
-
-<!-- 3. Data stream particles -->
-<svg class="bg-svg bg-svg--stream" aria-hidden="true" width="100%" height="100%" viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMid slice">
-  <g class="stream-dots">
-    <circle cx="80"  cy="0" r="2" class="stream-dot" style="--dur:7s;  --delay:0s;"/>
-    <circle cx="180" cy="0" r="1.5" class="stream-dot" style="--dur:9s;  --delay:1.2s;"/>
-    <circle cx="280" cy="0" r="2.2" class="stream-dot" style="--dur:11s; --delay:0.4s;"/>
-    <circle cx="380" cy="0" r="1.8" class="stream-dot" style="--dur:8s;  --delay:2s;"/>
-    <circle cx="480" cy="0" r="2" class="stream-dot" style="--dur:10s; --delay:0.8s;"/>
-    <circle cx="580" cy="0" r="1.6" class="stream-dot" style="--dur:7.5s;--delay:1.6s;"/>
-    <circle cx="680" cy="0" r="2.4" class="stream-dot" style="--dur:12s; --delay:0.2s;"/>
-    <circle cx="780" cy="0" r="1.8" class="stream-dot" style="--dur:9.5s;--delay:2.4s;"/>
-    <circle cx="880" cy="0" r="2" class="stream-dot" style="--dur:8.5s;--delay:1s;"/>
-    <circle cx="980" cy="0" r="1.5" class="stream-dot" style="--dur:10.5s;--delay:0.6s;"/>
-    <circle cx="1080" cy="0" r="2.2" class="stream-dot" style="--dur:7s;  --delay:1.8s;"/>
-    <circle cx="1180" cy="0" r="1.8" class="stream-dot" style="--dur:9s;  --delay:0.3s;"/>
-  </g>
-</svg>
-
-<!-- 4. Isometric grid floor -->
-<svg class="bg-svg bg-svg--iso" aria-hidden="true" width="100%" height="100%" viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMax slice">
-  <defs>
-    <pattern id="isoPattern" width="80" height="46.188" patternUnits="userSpaceOnUse">
-      <path d="M0 23.094 L40 0 L80 23.094 L40 46.188 Z"
-            fill="none" stroke="#38bdf8" stroke-width="0.6" opacity="0.5"/>
-      <path d="M40 0 L40 46.188 M0 23.094 L80 23.094"
-            stroke="#38bdf8" stroke-width="0.3" opacity="0.25"/>
-    </pattern>
-  </defs>
-  <rect width="100%" height="100%" fill="url(#isoPattern)" class="iso-fill"/>
-</svg>
-
-<!-- 5. Radar sweep -->
-<svg class="bg-svg bg-svg--radar" aria-hidden="true" width="100%" height="100%" viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMid slice">
-  <defs>
-    <linearGradient id="radarSweep" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <g class="radar-rings" transform="translate(600 500)">
-    <circle r="160" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0.25"/>
-    <circle r="280" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0.2"/>
-    <circle r="400" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0.15"/>
-    <circle r="520" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0.1"/>
-    <path d="M0 0 L0 -520 A520 520 0 0 1 368 -368 Z" fill="url(#radarSweep)" class="radar-beam"/>
-  </g>
-</svg>
-
-<!-- 6. Layered wave field -->
-<svg class="bg-svg bg-svg--waves" aria-hidden="true" width="100%" height="100%" viewBox="0 0 1200 800" preserveAspectRatio="none">
-  <path class="wave wave-1"
-        d="M0 400 C200 380, 400 420, 600 400 S1000 380, 1200 400 L1200 800 L0 800 Z"/>
-  <path class="wave wave-2"
-        d="M0 460 C200 440, 400 480, 600 460 S1000 440, 1200 460 L1200 800 L0 800 Z"/>
-  <path class="wave wave-3"
-        d="M0 520 C200 500, 400 540, 600 520 S1000 500, 1200 520 L1200 800 L0 800 Z"/>
-</svg>
   <div class="progress-bar" id="progressBar"></div>
-  <!-- RADIAL HUD DIAL BACKGROUND -->
-<svg class="bg-dial" aria-hidden="true" viewBox="-400 -400 800 800" preserveAspectRatio="xMidYMid slice">
-  <defs>
-    <radialGradient id="dialCore" cx="50%" cy="50%" r="50%">
-      <stop offset="0%"  stop-color="#38bdf8" stop-opacity="0.10"/>
-      <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.02"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-
-  <!-- soft center glow -->
-  <circle cx="0" cy="0" r="380" fill="url(#dialCore)"/>
-
-  <!-- outer tick ring -->
-  <g class="dial-ring dial-ring--outer">
-    <g class="dial-ticks">
-      <!-- 72 ticks spaced every 5° via a single path with pattern -->
-      <g stroke="#38bdf8" stroke-width="1" opacity="0.6">
-        <!-- generated below in a comment; replaced by pattern approach -->
-      </g>
-    </g>
-  </g>
-
-  <!-- use <path> with dasharray to create the tick ring in one element -->
-  <circle cx="0" cy="0" r="360" fill="none"
-          stroke="#38bdf8" stroke-width="1"
-          stroke-dasharray="1 30.9" opacity="0.45"
-          class="dial-ring dial-ring--outer"/>
-
-  <!-- middle arc ring -->
-  <g class="dial-ring dial-ring--middle">
-    <circle cx="0" cy="0" r="290" fill="none"
-            stroke="#38bdf8" stroke-width="2"
-            stroke-dasharray="180 220 40 320 90 260 60 380"
-            stroke-linecap="round"
-            opacity="0.5"/>
-    <circle cx="0" cy="0" r="270" fill="none"
-            stroke="#22d3ee" stroke-width="1.2"
-            stroke-dasharray="60 140 200 180"
-            stroke-linecap="round"
-            opacity="0.4"/>
-  </g>
-
-  <!-- inner diamond ring -->
-  <g class="dial-ring dial-ring--inner">
-    <circle cx="0" cy="0" r="200" fill="none"
-            stroke="#38bdf8" stroke-width="1.5"
-            stroke-dasharray="4 24.7"
-            stroke-linecap="round"
-            opacity="0.5"/>
-  </g>
-
-  <!-- cardinal marks (N/E/S/W) -->
-  <g class="dial-cardinals" stroke="#38bdf8" stroke-width="2" opacity="0.5">
-    <line x1="0" y1="-360" x2="0" y2="-320"/>
-    <line x1="0" y1="360"  x2="0" y2="320"/>
-    <line x1="-360" y1="0" x2="-320" y2="0"/>
-    <line x1="360"  y1="0" x2="320"  y2="0"/>
-  </g>
-</svg>
-  
 
   <!-- NAV -->
   <header class="nav" id="nav">
-    <a href="#home" class="nav__logo"><span class="brand-mark" aria-hidden="true"></span><span class="brand-word">👨‍💻<span class="brand-dot">.</span></span></a>
-      <nav class="nav__links" id="navLinks">
-        <a href="#home">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-8h6v8"/></svg>
-          <span>Home</span>
-        </a>
-
-        <a href="#about">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
-          <span>About</span>
-        </a>
-
-        <a href="#skills">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 4-4 16"/></svg>
-          <span>Skills</span>
-        </a>
-
-        <a href="#projects">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h4"/></svg>
-          <span>Projects</span>
-        </a>
-
-        <a href="#education">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 10 10-6 10 6-10 6-10-6Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></svg>
-          <span>Education</span>
-        </a>
-
-        <a href="#certificates">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M8 7h8M8 11h5"/><path d="m9 17-1 5 4-2 4 2-1-5"/></svg>
-          <span>Certificates</span>
-        </a>
-
-        <a href="#contact">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          <span>Contact</span>
-        </a>
-      </nav>
-      <div class="nav__right">
-      <a href="SHARATH_SHARATH.pdf" download="Sharath_Resume.pdf" class="nav__resume" aria-label="Download resume">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3v12M7 11l5 5 5-5M5 21h14"/>
-        </svg>
+    <a href="#home" class="nav__logo">
+      <span class="brand-word">👨‍💻<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-8h6v8"/></svg><span>Home</span></a>
+      <a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span>About</span></a>
+      <a href="#skills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 4-4 16"/></svg><span>Skills</span></a>
+      <a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h4"/></svg><span>Projects</span></a>
+      <a href="#education"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 10 10-6 10 6-10 6-10-6Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></svg><span>Education</span></a>
+      <a href="#certificates"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M8 7h8M8 11h5"/><path d="m9 17-1 5 4-2 4 2-1-5"/></svg><span>Certificates</span></a>
+      <a href="#hackathon-certificates"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M8 7h8M8 11h5"/><path d="m9 17-1 5 4-2 4 2-1-5"/></svg><span>Hackathon Certificates</span></a>
+      <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Contact</span></a>
+    </nav>
+    <div class="nav__right">
+      <a href="https://drive.google.com/uc?export=download&id=YOUR_FILE_ID" target="_blank" rel="noopener" class="nav__resume" aria-label="Download resume"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>
         <span class="nav__resume-label">Resume</span>
       </a>
-      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>
 
@@ -339,25 +90,28 @@
 
     <div class="hero__inner">
       <div class="hero__left">
-        <div class="hero__status reveal">
-          <span class="dot"></span> OPEN TO OPPORTUNITIES
-        </div>
+        <div class="hero__status reveal"><span class="dot"></span> OPEN TO OPPORTUNITIES</div>
         <p class="hero__eyebrow reveal">MCA STUDENT · DEVELOPER · BUILDER</p>
-        <div class="poster-heading reveal" aria-label="Full-stack developer building what’s next">
-          <div class="poster-side-note"><span class="poster-side-label">CURRENTLY EXPLORING</span><strong>FULL-STACK</strong><strong>PYTHON + AI</strong><strong>REAL-WORLD</strong><strong>SOLUTIONS</strong></div>
+        <div class="poster-heading reveal" aria-label="Full-stack developer building what's next">
+          <div class="poster-side-note">
+            <span class="poster-side-label">CURRENTLY EXPLORING</span>
+            <strong>FULL-STACK</strong>
+            <strong>PYTHON + AI</strong>
+            <strong>REAL-WORLD</strong>
+            <strong>SOLUTIONS</strong>
+          </div>
         </div>
         <h2 class="hero__role reveal"><span class="role-prefix">I BUILD WITH</span> <span id="typed"></span><span class="cursor">_</span></h2>
-        <p class="hero__tagline reveal">
-          I’m Sharath, an MCA student and developer crafting modern web experiences and practical AI-powered applications.
-        </p>
+        <p class="hero__tagline reveal">I'm Sharath, an MCA student and developer crafting modern web experiences and practical AI-powered applications.</p>
         <div class="hero__actions reveal">
           <a href="#projects" class="btn btn--primary">EXPLORE MY WORK <span>↗</span></a>
-          <a href="#contact" class="btn btn--ghost">LET’S CONNECT <span>↗</span></a>
+          <a href="#contact" class="btn btn--ghost">LET'S CONNECT <span>↗</span></a>
         </div>
+        <br>
+        <br>
         <div class="hero__meta reveal">
           <span>BENGALURU, INDIA</span>
-          <br>
-          <span>sharathdevadiga130@GMAIL.COM</span>
+          <span>sharathdevadiga130@gmail.com</span>
         </div>
       </div>
 
@@ -375,7 +129,6 @@
             <g class="float-chip float-chip--one"><circle cx="160" cy="130" r="24" fill="#1a203b" stroke="#a88bff" stroke-width="2"/><path d="M151 130h18m-9-9v18" stroke="#ff9ccf" stroke-width="3" stroke-linecap="round"/></g>
             <g class="float-chip float-chip--two"><circle cx="468" cy="170" r="22" fill="#171b31" stroke="#ff83bd" stroke-width="2"/><path d="M458 164l10 6-10 6m13-12v12" fill="none" stroke="#ffb4dc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
             <g class="float-chip float-chip--three"><circle cx="455" cy="300" r="17" fill="#20213f" stroke="#5de7e5" stroke-width="2"/><path d="M448 300l5 5 9-11" fill="none" stroke="#9bfff6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-            <!-- floating stack -->
             <g class="platform-float">
               <path d="M95 350 306 239 531 352 316 469Z" fill="#080b18" opacity=".65"/>
               <path d="M92 326 307 211 531 325 316 443Z" fill="url(#platform)" stroke="#3e4773" stroke-width="2"/>
@@ -387,7 +140,6 @@
               <g stroke="#7b83b3" stroke-width="1" opacity=".7"><path d="m208 328 101-53m-76 67 101-54m-77 67 101-54m-76 68 101-54"/><path d="m255 302 129 65m-153-52 129 65m-153-52 129 65"/></g>
               <path d="M275 415 316 437 359 414" fill="none" stroke="#61e9ef" stroke-width="3" stroke-linecap="round"/>
             </g>
-            <!-- laptop screen -->
             <g class="laptop-float">
               <path d="M230 105 378 26 470 74 322 153Z" fill="#0a0d1c" stroke="#6b5cbb" stroke-width="3"/>
               <path d="M239 105 378 32 460 74 321 147Z" fill="url(#lapScreen)"/>
@@ -412,6 +164,7 @@
     </div>
   </section>
 
+  <!-- EXPERTISE STRIP -->
   <div class="expertise-strip" aria-label="Areas of focus">
     <div><span class="expertise-icon">⌘</span><span>Full-Stack Development</span></div>
     <div><span class="expertise-icon">◉</span><span>Python &amp; AI/ML</span></div>
@@ -424,46 +177,28 @@
       <p class="section__label reveal">01 — About</p>
       <h2 class="section__title reveal">Profile</h2>
       <div class="about reveal">
-        <p>
-          I'm an MCA student and BCA graduate with a strong interest in Python
-          programming and software development. I enjoy learning new technologies
-          and applying them through academic projects — particularly in web
-          development and AI-based applications.
-        </p>
-        <p>
-          I'm looking for an opportunity to improve my skills, gain practical
-          experience, and contribute to developing useful software solutions.
-        </p>
+        <p>I'm an MCA student and BCA graduate with a strong interest in Python programming and software development. I enjoy learning new technologies and applying them through academic projects — particularly in web development and AI-based applications.</p>
+        <p>I'm looking for an opportunity to improve my skills, gain practical experience, and contribute to developing useful software solutions.</p>
       </div>
       <div class="stats reveal">
-        <div class="stat"><strong data-target="5" data-decimals="0">5</strong><span>Projects Built</span></div>
+        <div class="stat"><strong data-target="5" data-decimals="0">6</strong><span>Projects Built</span></div>
         <div class="stat"><strong data-target="8.92" data-decimals="2">8.92</strong><span>BCA CGPA</span></div>
         <div class="stat"><strong data-target="84.62" data-decimals="2" data-suffix="%">84.62%</strong><span>MCA (Pursuing)</span></div>
-        <div class="stat"><strong data-target="3" data-decimals="0">3</strong><span>Certificates</span></div>
+        <div class="stat"><strong data-target="3" data-decimals="0">7</strong><span>Certificates</span></div>
       </div>
     </div>
   </section>
-</section>
 
   <!-- SKILLS -->
   <section class="section section--alt" id="skills">
     <div class="container">
       <p class="section__label reveal">02 — Skills</p>
       <h2 class="section__title reveal">Tech Stack</h2>
-
       <div class="skills-bento reveal">
         <article class="skill-card skill-card--featured">
           <div class="skill-card__head">
-            <span class="skill-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2a4 4 0 0 1 4 4v1a3 3 0 0 1 3 3v1a3 3 0 0 1 0 6v1a3 3 0 0 1-3 3v1a4 4 0 0 1-8 0v-1a3 3 0 0 1-3-3v-1a3 3 0 0 1 0-6V10a3 3 0 0 1 3-3V6a4 4 0 0 1 4-4Z"/>
-                <path d="M9.5 9.5h5v5h-5z"/>
-              </svg>
-            </span>
-            <div class="skill-card__title">
-              <h3>AI / Machine Learning</h3>
-              <span class="skill-card__sub">Core Focus</span>
-            </div>
+            <span class="skill-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v1a3 3 0 0 1 3 3v1a3 3 0 0 1 0 6v1a3 3 0 0 1-3 3v1a4 4 0 0 1-8 0v-1a3 3 0 0 1-3-3v-1a3 3 0 0 1 0-6V10a3 3 0 0 1 3-3V6a4 4 0 0 1 4-4Z"/><path d="M9.5 9.5h5v5h-5z"/></svg></span>
+            <div class="skill-card__title"><h3>AI / Machine Learning</h3><span class="skill-card__sub">Core Focus</span></div>
             <span class="skill-card__count">4</span>
           </div>
           <div class="skill-card__tags">
@@ -473,94 +208,45 @@
             <span class="skill-pill skill-pill--accent">MobileNetV2</span>
           </div>
         </article>
-
         <article class="skill-card">
           <div class="skill-card__head">
-            <span class="skill-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m8 6-6 6 6 6M16 6l6 6-6 6"/>
-              </svg>
-            </span>
+            <span class="skill-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span>
             <div class="skill-card__title"><h3>Languages</h3></div>
             <span class="skill-card__count">3</span>
           </div>
-          <div class="skill-card__tags">
-            <span class="skill-pill">Python</span>
-            <span class="skill-pill">Java</span>
-            <span class="skill-pill">JavaScript</span>
-          </div>
+          <div class="skill-card__tags"><span class="skill-pill">Python</span><span class="skill-pill">Java</span><span class="skill-pill">JavaScript</span></div>
         </article>
-
         <article class="skill-card">
           <div class="skill-card__head">
-            <span class="skill-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>
-              </svg>
-            </span>
+            <span class="skill-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>
             <div class="skill-card__title"><h3>Web</h3></div>
             <span class="skill-card__count">3</span>
           </div>
-          <div class="skill-card__tags">
-            <span class="skill-pill">HTML</span>
-            <span class="skill-pill">CSS</span>
-            <span class="skill-pill">Bootstrap</span>
-          </div>
+          <div class="skill-card__tags"><span class="skill-pill">HTML</span><span class="skill-pill">CSS</span><span class="skill-pill">Bootstrap</span></div>
         </article>
-
         <article class="skill-card">
           <div class="skill-card__head">
-            <span class="skill-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="6" rx="1.5"/>
-                <rect x="3" y="14" width="18" height="6" rx="1.5"/>
-                <path d="M7 7h.01M7 17h.01"/>
-              </svg>
-            </span>
+            <span class="skill-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></span>
             <div class="skill-card__title"><h3>Backend</h3></div>
             <span class="skill-card__count">2</span>
           </div>
-          <div class="skill-card__tags">
-            <span class="skill-pill">Flask</span>
-            <span class="skill-pill">PHP</span>
-          </div>
+          <div class="skill-card__tags"><span class="skill-pill">Flask</span><span class="skill-pill">PHP</span></div>
         </article>
-
         <article class="skill-card">
           <div class="skill-card__head">
-            <span class="skill-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <ellipse cx="12" cy="5" rx="8" ry="3"/>
-                <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/>
-                <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
-              </svg>
-            </span>
+            <span class="skill-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
             <div class="skill-card__title"><h3>Databases</h3></div>
             <span class="skill-card__count">2</span>
           </div>
-          <div class="skill-card__tags">
-            <span class="skill-pill">MySQL</span>
-            <span class="skill-pill">SQLite</span>
-          </div>
+          <div class="skill-card__tags"><span class="skill-pill">MySQL</span><span class="skill-pill">SQLite</span></div>
         </article>
-
         <article class="skill-card">
           <div class="skill-card__head">
-            <span class="skill-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14.7 6.3a4 4 0 0 0-5.6 5.6L3 18l3 3 6.1-6.1a4 4 0 0 0 5.6-5.6l-2.5 2.5-2.5-2.5 2.5-2.5z"/>
-              </svg>
-            </span>
+            <span class="skill-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.6 5.6L3 18l3 3 6.1-6.1a4 4 0 0 0 5.6-5.6l-2.5 2.5-2.5-2.5 2.5-2.5z"/></svg></span>
             <div class="skill-card__title"><h3>Tools</h3></div>
             <span class="skill-card__count">4</span>
           </div>
-          <div class="skill-card__tags">
-            <span class="skill-pill">Git</span>
-            <span class="skill-pill">GitHub</span>
-            <span class="skill-pill">VS Code</span>
-            <span class="skill-pill">XAMPP</span>
-          </div>
+          <div class="skill-card__tags"><span class="skill-pill">Git</span><span class="skill-pill">GitHub</span><span class="skill-pill">VS Code</span><span class="skill-pill">XAMPP</span></div>
         </article>
       </div>
     </div>
@@ -571,79 +257,148 @@
     <div class="container">
       <p class="section__label reveal">03 — Projects</p>
       <h2 class="section__title reveal">Selected Work</h2>
-
       <div class="projects">
+
         <article class="project reveal">
-          <div class="project__thumb project__thumb--ai">AI</div>
+          <div class="project__thumb project__thumb--ai"><img src="images/pulmo-ai.png" alt="AI Lung Cancer Classification project" loading="lazy"></div>
           <div class="project__body">
             <span class="project__badge">Deep Learning</span>
             <h3>AI Lung Cancer Classification</h3>
             <p>Web app that classifies CT images for lung cancer using MobileNetV2 and shows explainable AI visualizations of the model's focus regions.</p>
             <div class="tags">
-              <span class="tag tag--sm">Python</span>
-              <span class="tag tag--sm">Flask</span>
-              <span class="tag tag--sm">MobileNetV2</span>
-              <span class="tag tag--sm">Bootstrap</span>
+              <span class="tag tag--sm">Python</span><span class="tag tag--sm">Flask</span><span class="tag tag--sm">MobileNetV2</span><span class="tag tag--sm">Bootstrap</span>
+            </div>
+            <div class="project__icons">
+              <a href="https://youtube.com/watch?v=YOUR_VIDEO" target="_blank" rel="noopener" aria-label="Watch demo" title="Watch demo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/>
+                </svg>
+              </a>
+              <a href="https://github.com/Sharath1225/your-repo" target="_blank" rel="noopener" aria-label="View code on GitHub" title="View code">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.76 2.03 3.08 1.55.1-.73.4-1.22.7-1.5-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.1-1.45 3.04-1.15 3.04-1.15.61 1.54.23 2.67.12 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.1 5.52.4.35.75 1.02.75 2.06V22c0 .29.2.63.76.52A11.1 11.1 0 0 0 12 .9Z"/>
+                </svg>
+              </a>
             </div>
           </div>
         </article>
 
         <article class="project reveal">
-          <div class="project__thumb project__thumb--ai">AI</div>
+          <div class="project__thumb project__thumb--ai"><img src="images/brain-tumor.png" alt="Brain Tumor Detection & Classification project" loading="lazy"></div>
           <div class="project__body">
             <span class="project__badge">Deep Learning</span>
             <h3>Brain Tumor Detection &amp; Classification</h3>
             <p>MRI-based tumor detection built with PyTorch, served through a Flask interface with SQLite for application data. End-to-end from model to UI.</p>
             <div class="tags">
-              <span class="tag tag--sm">Python</span>
-              <span class="tag tag--sm">PyTorch</span>
-              <span class="tag tag--sm">Flask</span>
-              <span class="tag tag--sm">SQLite</span>
+              <span class="tag tag--sm">Python</span><span class="tag tag--sm">PyTorch</span><span class="tag tag--sm">Flask</span><span class="tag tag--sm">SQLite</span>
+            </div>
+            <div class="project__icons">
+              <a href="https://youtube.com/watch?v=YOUR_VIDEO" target="_blank" rel="noopener" aria-label="Watch demo" title="Watch demo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/>
+                </svg>
+              </a>
+              <a href="https://github.com/Sharath1225/your-repo" target="_blank" rel="noopener" aria-label="View code on GitHub" title="View code">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.76 2.03 3.08 1.55.1-.73.4-1.22.7-1.5-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.1-1.45 3.04-1.15 3.04-1.15.61 1.54.23 2.67.12 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.1 5.52.4.35.75 1.02.75 2.06V22c0 .29.2.63.76.52A11.1 11.1 0 0 0 12 .9Z"/>
+                </svg>
+              </a>
             </div>
           </div>
         </article>
 
         <article class="project reveal">
-          <div class="project__thumb project__thumb--data">DQ</div>
+          <div class="project__thumb project__thumb--data"><img src="images/dqvision.png" alt="DQVision — Data Quality Monitoring project" loading="lazy"></div>
           <div class="project__body">
             <span class="project__badge">Data Engineering</span>
             <h3>DQVision — Data Quality Monitoring</h3>
             <p>Web-based system that validates datasets and monitors data quality, helping identify inconsistencies and improve reliability before model training.</p>
             <div class="tags">
-              <span class="tag tag--sm">Python</span>
-              <span class="tag tag--sm">SQLite</span>
-              <span class="tag tag--sm">HTML</span>
-              <span class="tag tag--sm">CSS</span>
+              <span class="tag tag--sm">Python</span><span class="tag tag--sm">SQLite</span><span class="tag tag--sm">HTML</span><span class="tag tag--sm">CSS</span>
+            </div>
+            <div class="project__icons">
+              <a href="https://youtube.com/watch?v=YOUR_VIDEO" target="_blank" rel="noopener" aria-label="Watch demo" title="Watch demo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/>
+                </svg>
+              </a>
+              <a href="https://github.com/Sharath1225/your-repo" target="_blank" rel="noopener" aria-label="View code on GitHub" title="View code">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.76 2.03 3.08 1.55.1-.73.4-1.22.7-1.5-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.1-1.45 3.04-1.15 3.04-1.15.61 1.54.23 2.67.12 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.1 5.52.4.35.75 1.02.75 2.06V22c0 .29.2.63.76.52A11.1 11.1 0 0 0 12 .9Z"/>
+                </svg>
+              </a>
             </div>
           </div>
         </article>
 
         <article class="project reveal">
-          <div class="project__thumb project__thumb--web">TA</div>
+          <div class="project__thumb project__thumb--web"><img src="images/securesnap-ai.png" alt="SecureSnap AI privacy-preserving screenshot protection project" loading="lazy"></div>
+          <div class="project__body">
+            <span class="project__badge">Cybersecurity</span>
+            <h3>SecureSnap AI</h3>
+            <p>Privacy-preserving web application that scans screenshots with OCR, detects sensitive data such as account numbers, UPI IDs and transaction IDs, and creates a masked copy that is safer to share.</p>
+            <div class="tags">
+              <span class="tag tag--sm">Python</span><span class="tag tag--sm">Flask</span><span class="tag tag--sm">OpenCV</span><span class="tag tag--sm">Tesseract OCR</span><span class="tag tag--sm">SQLite</span>
+            </div>
+            <div class="project__icons">
+              <a href="https://youtube.com/watch?v=YOUR_VIDEO" target="_blank" rel="noopener" aria-label="Watch demo" title="Watch demo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/>
+                </svg>
+              </a>
+              <a href="https://github.com/Sharath1225/your-repo" target="_blank" rel="noopener" aria-label="View code on GitHub" title="View code">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.76 2.03 3.08 1.55.1-.73.4-1.22.7-1.5-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.1-1.45 3.04-1.15 3.04-1.15.61 1.54.23 2.67.12 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.1 5.52.4.35.75 1.02.75 2.06V22c0 .29.2.63.76.52A11.1 11.1 0 0 0 12 .9Z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project__thumb project__thumb--web"><img src="images/travel-agency.png" alt="Travel Agency Management System project" loading="lazy"></div>
           <div class="project__body">
             <span class="project__badge">Web Development</span>
             <h3>Travel Agency Management System</h3>
             <p>Web application to manage travel packages, customer information, and bookings, with an integrated payment workflow.</p>
             <div class="tags">
-              <span class="tag tag--sm">PHP</span>
-              <span class="tag tag--sm">MySQL</span>
-              <span class="tag tag--sm">JavaScript</span>
-              <span class="tag tag--sm">XAMPP</span>
+              <span class="tag tag--sm">PHP</span><span class="tag tag--sm">MySQL</span><span class="tag tag--sm">JavaScript</span><span class="tag tag--sm">XAMPP</span>
+            </div>
+            <div class="project__icons">
+              <a href="https://youtube.com/watch?v=YOUR_VIDEO" target="_blank" rel="noopener" aria-label="Watch demo" title="Watch demo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/>
+                </svg>
+              </a>
+              <a href="https://github.com/Sharath1225/your-repo" target="_blank" rel="noopener" aria-label="View code on GitHub" title="View code">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.76 2.03 3.08 1.55.1-.73.4-1.22.7-1.5-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.1-1.45 3.04-1.15 3.04-1.15.61 1.54.23 2.67.12 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.1 5.52.4.35.75 1.02.75 2.06V22c0 .29.2.63.76.52A11.1 11.1 0 0 0 12 .9Z"/>
+                </svg>
+              </a>
             </div>
           </div>
         </article>
 
         <article class="project reveal">
-          <div class="project__thumb project__thumb--web">SA</div>
+          <div class="project__thumb project__thumb--web"><img src="images/student-attendance.png" alt="Student Attendance Management System project" loading="lazy"></div>
           <div class="project__body">
             <span class="project__badge">Web Development</span>
             <h3>Student Attendance Management System</h3>
             <p>Web application to maintain student attendance records digitally, reducing manual recordkeeping and making tracking easier.</p>
             <div class="tags">
-              <span class="tag tag--sm">PHP</span>
-              <span class="tag tag--sm">MySQL</span>
-              <span class="tag tag--sm">JavaScript</span>
-              <span class="tag tag--sm">XAMPP</span>
+              <span class="tag tag--sm">PHP</span><span class="tag tag--sm">MySQL</span><span class="tag tag--sm">JavaScript</span><span class="tag tag--sm">XAMPP</span>
+            </div>
+                        <div class="project__icons">
+              <a href="https://youtube.com/watch?v=YOUR_VIDEO" target="_blank" rel="noopener" aria-label="Watch demo" title="Watch demo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/>
+                </svg>
+              </a>
+              <a href="https://github.com/Sharath1225/your-repo" target="_blank" rel="noopener" aria-label="View code on GitHub" title="View code">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.76 2.03 3.08 1.55.1-.73.4-1.22.7-1.5-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.1-1.45 3.04-1.15 3.04-1.15.61 1.54.23 2.67.12 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.1 5.52.4.35.75 1.02.75 2.06V22c0 .29.2.63.76.52A11.1 11.1 0 0 0 12 .9Z"/>
+                </svg>
+              </a>
             </div>
           </div>
         </article>
@@ -651,40 +406,19 @@
     </div>
   </section>
 
-  <!-- EDUCATION + CERTIFICATES -->
+  <!-- EDUCATION -->
   <section class="section section--alt" id="education">
     <div class="container">
       <p class="section__label reveal">04 — Education</p>
       <h2 class="section__title reveal">Academic Background</h2>
-
       <div class="timeline">
-        <div class="timeline__item reveal">
-          <span class="timeline__year">2025 — 2027</span>
-          <h3>Master of Computer Applications</h3>
-          <p>The Oxford College of Engineering, Bommanahalli, Bengaluru · 84.62% (Pursuing)</p>
-        </div>
-        <div class="timeline__item reveal">
-          <span class="timeline__year">2022 — 2025</span>
-          <h3>Bachelor of Computer Applications</h3>
-          <p>Dr BB Hegde First Grade College, Kundapura · 8.92 CGPA</p>
-        </div>
-        <div class="timeline__item reveal">
-          <span class="timeline__year">2020 — 2022</span>
-          <h3>EBACS</h3>
-          <p>Govt. Junior College, Byndoor · 91.33%</p>
-        </div>
-        <div class="timeline__item reveal">
-          <span class="timeline__year">2017 — 2020</span>
-          <h3>SSLC</h3>
-          <p>Govt. High School, Kirimanjeshwara, Byndoor · 81.28%</p>
-        </div>
+        <div class="timeline__item reveal"><span class="timeline__year">2025 — 2027</span><h3>Master of Computer Applications</h3><p>The Oxford College of Engineering, Bommanahalli, Bengaluru · 84.62% (Pursuing)</p></div>
+        <div class="timeline__item reveal"><span class="timeline__year">2022 — 2025</span><h3>Bachelor of Computer Applications</h3><p>Dr BB Hegde First Grade College, Kundapura · 8.92 CGPA</p></div>
+        <div class="timeline__item reveal"><span class="timeline__year">2020 — 2022</span><h3>EBACS</h3><p>Govt. Junior College, Byndoor · 91.33%</p></div>
+        <div class="timeline__item reveal"><span class="timeline__year">2017 — 2020</span><h3>SSLC</h3><p>Govt. High School, Kirimanjeshwara, Byndoor · 81.28%</p></div>
       </div>
-
-
     </div>
   </section>
-
-
 
   <!-- CERTIFICATES -->
   <section class="section section--alt" id="certificates">
@@ -692,60 +426,112 @@
       <p class="section__label reveal">05 — Certificates</p>
       <h2 class="section__title reveal">Professional Learning</h2>
       <p class="contact__text reveal">A selection of professional learning and verified credentials.</p>
-      
+
       <div class="cert-carousel reveal" id="certCarousel" aria-roledescription="carousel" aria-label="Certificates">
         <div class="cert-carousel__viewport">
           <div class="cert-carousel__track" id="certTrack">
-            <article class="cert-slide" data-index="0"
-                     data-cert-url="https://drive.google.com/file/d/1SY2DKn7_W4nB5iPd7T8sOxBSiWFSPKzl/view?usp=drive_link">
+
+            <article class="cert-slide" data-index="0" data-cert-url="https://drive.google.com/file/d/1SY2DKn7_W4nB5iPd7T8sOxBSiWFSPKzl/view?usp=drive_link">
               <div class="cert-slide__inner">
-                <div class="cert-slide__top">
-                  <span class="cert-slide__badge">NPTEL</span>
-                  <span class="cert-slide__year">2026</span>
-                </div>
+                <div class="cert-slide__top"><span class="cert-slide__badge">NPTEL</span><span class="cert-slide__year">2026</span></div>
                 <h4 class="cert-slide__title">Cloud Computing</h4>
                 <p class="cert-slide__meta">NPTEL certification covering cloud architecture, virtualization, and deployment models.</p>
+                <div class="cert-slide__foot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7z"/><path d="m9 12 2 2 4-4"/></svg> Verified credential</div>
+              </div>
+            </article>
+
+            <article class="cert-slide" data-index="1" data-cert-url="https://drive.google.com/file/d/1W7zYhwMwH_60BwFFHhpwtAE0LoDYqzeQ/view?usp=sharing">
+              <div class="cert-slide__inner">
+                <div class="cert-slide__top"><span class="cert-slide__badge">Deloitte</span><span class="cert-slide__year">2026</span></div>
+                <h4 class="cert-slide__title">Deloitte Data Analytics</h4>
+                <p class="cert-slide__meta">Job simulation covering data analysis, forensic technology, and client-facing reporting.</p>
+                <div class="cert-slide__foot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7z"/><path d="m9 12 2 2 4-4"/></svg> Verified credential</div>
+              </div>
+            </article>
+
+            <article class="cert-slide" data-index="2" data-cert-url="https://drive.google.com/file/d/1KJejQFuFqH00NiKV0AeeUCoEEO2AUqsv/view?usp=drive_link">
+              <div class="cert-slide__inner">
+                <div class="cert-slide__top"><span class="cert-slide__badge">IBM</span><span class="cert-slide__year">2025</span></div>
+                <h4 class="cert-slide__title">Generative AI in Action</h4>
+                <p class="cert-slide__meta">IBM SkillsBuild program on generative AI concepts, prompt engineering, and model applications.</p>
+                <div class="cert-slide__foot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7z"/><path d="m9 12 2 2 4-4"/></svg> Verified credential</div>
+              </div>
+            </article>
+
+            <article class="cert-slide" data-index="3" data-cert-url="https://drive.google.com/file/d/1z8s4qThFCG0RVjfII5hb5AbuKolgfoGA/view?usp=drive_link">
+              <div class="cert-slide__inner">
+                <div class="cert-slide__top"><span class="cert-slide__badge">TATA</span><span class="cert-slide__year">2026</span></div>
+                <h4 class="cert-slide__title">Cybersecurity Analyst Job Simulation</h4>
+                <p class="cert-slide__meta">Practical job simulation covering cybersecurity analysis, threat identification, and security-related problem-solving tasks.</p>
+                <div class="cert-slide__foot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7z"/><path d="m9 12 2 2 4-4"/></svg> Verified credential</div>
+              </div>
+            </article>
+
+            <article class="cert-slide" data-index="4" data-cert-url="https://drive.google.com/file/d/1refY6XqicEkymefBMr2C2SQoExuM7TAo/view?usp=drive_link">
+              <div class="cert-slide__inner">
+                <div class="cert-slide__top"><span class="cert-slide__badge">b10x</span><span class="cert-slide__year">2026</span></div>
+                <h4 class="cert-slide__title">b10x AI Tools Workshop</h4>
+                <p class="cert-slide__meta">Certificate in AI Tools and Claude Workshop.</p>
+                <div class="cert-slide__foot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7z"/><path d="m9 12 2 2 4-4"/></svg> Verified credential</div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+        <div class="cert-carousel__controls">
+          <button class="cert-btn" id="certPrev" aria-label="Previous certificate"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+          <div class="cert-dots" id="certDots"></div>
+          <button class="cert-btn" id="certNext" aria-label="Next certificate"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- ============================================================
+       HACKATHON CERTIFICATES
+       ============================================================ -->
+  <section class="section" id="hackathon-certificates">
+    <div class="container">
+      <p class="section__label reveal">06 — Hackathon Certificates</p>
+      <h2 class="section__title reveal">Competition Credentials</h2>
+      <p class="contact__text reveal">Verified certificates from hackathons and coding competitions.</p>
+
+      <div class="cert-carousel reveal" id="hackCertCarousel" aria-roledescription="carousel" aria-label="Hackathon certificates">
+        <div class="cert-carousel__viewport">
+          <div class="cert-carousel__track" id="hackCertTrack">
+
+            <article class="cert-slide" data-index="0"
+                     data-cert-url="https://drive.google.com/file/d/1Lxzoc94J3gQnVD-fD3H3gUJNfqwmPaEf/view?usp=sharing">
+              <div class="cert-slide__inner">
+                <div class="cert-slide__top">
+                  <span class="cert-slide__badge">SudurCodeX Team</span>
+                  <span class="cert-slide__year">2026</span>
+                </div>
+                <h4 class="cert-slide__title">SudurCodeX TechFusion 2026 Hackathon.</h4>
+                <span class="cert-slide__meta">Web application built with HTML, CSS, JAVASCRIPT & BOOTSTRAP.</span>
                 <div class="cert-slide__foot">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 2 3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7z"/><path d="m9 12 2 2 4-4"/>
                   </svg>
-                  Verified credential
+                  Verified certificate
                 </div>
               </div>
             </article>
 
             <article class="cert-slide" data-index="1"
-                     data-cert-url="https://drive.google.com/file/d/REPLACE_WITH_FILE_ID/view">
+                     data-cert-url="https://drive.google.com/file/d/1fs6mqXyTT6Iqde4fpRuhqlfmAw_59_AV/view?usp=drive_link">
               <div class="cert-slide__inner">
                 <div class="cert-slide__top">
-                  <span class="cert-slide__badge">Forage</span>
+                  <span class="cert-slide__badge">Dayananda Sagar Academy of Technology & Management</span>
                   <span class="cert-slide__year">2026</span>
                 </div>
-                <h4 class="cert-slide__title">Deloitte Data Analytics</h4>
-                <p class="cert-slide__meta">Job simulation covering data analysis, forensic technology, and client-facing reporting.</p>
+                <h4 class="cert-slide__title"></h4>Nova Nexus - 6 Hour Hackathon - INSTELLATION - 2K26</h4>
+                <p class="cert-slide__meta">AI-powered web application built with Python and Flask.</p>
                 <div class="cert-slide__foot">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 2 3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7z"/><path d="m9 12 2 2 4-4"/>
                   </svg>
-                  Verified credential
-                </div>
-              </div>
-            </article>
-
-            <article class="cert-slide" data-index="2"
-                     data-cert-url="https://drive.google.com/file/d/REPLACE_WITH_FILE_ID/view">
-              <div class="cert-slide__inner">
-                <div class="cert-slide__top">
-                  <span class="cert-slide__badge">IBM</span>
-                  <span class="cert-slide__year">2025</span>
-                </div>
-                <h4 class="cert-slide__title">Generative AI in Action</h4>
-                <p class="cert-slide__meta">IBM SkillsBuild program on generative AI concepts, prompt engineering, and model applications.</p>
-                <div class="cert-slide__foot">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2 3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7z"/><path d="m9 12 2 2 4-4"/>
-                  </svg>
-                  Verified credential
+                  Verified certificate
                 </div>
               </div>
             </article>
@@ -753,13 +539,13 @@
         </div>
 
         <div class="cert-carousel__controls">
-          <button class="cert-btn" id="certPrev" aria-label="Previous certificate">
+          <button class="cert-btn" id="hackCertPrev" aria-label="Previous hackathon certificate">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="m15 6-6 6 6 6"/>
             </svg>
           </button>
-          <div class="cert-dots" id="certDots"></div>
-          <button class="cert-btn" id="certNext" aria-label="Next certificate">
+          <div class="cert-dots" id="hackCertDots"></div>
+          <button class="cert-btn" id="hackCertNext" aria-label="Next hackathon certificate">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="m9 6 6 6-6 6"/>
             </svg>
@@ -769,51 +555,23 @@
     </div>
   </section>
 
-    <!-- CONTACT -->
+  <!-- CONTACT -->
   <section class="section" id="contact">
     <div class="container contact">
       <p class="section__label reveal">06 — Contact</p>
       <h2 class="section__title reveal">Let's work together</h2>
-      <p class="contact__text reveal">
-        I'm currently looking for opportunities to apply my skills, gain practical
-        experience, and contribute to real software solutions.
-      </p>
-            
+      <p class="contact__text reveal">I'm currently looking for opportunities to apply my skills, gain practical experience, and contribute to real software solutions.</p>
       <div class="bottom-socials">
-
-          <!-- GitHub -->
-          <a href="https://github.com/YOUR_USERNAME"
-            target="_blank" rel="noopener noreferrer"
-            aria-label="GitHub" title="GitHub">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="currentColor"
-                      d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.76 2.03 3.08 1.55.1-.73.4-1.22.7-1.5-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.1-1.45 3.04-1.15 3.04-1.15.61 1.54.23 2.67.12 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.1 5.52.4.35.75 1.02.75 2.06V22c0 .29.2.63.76.52A11.1 11.1 0 0 0 12 .9Z"/>
-              </svg>
-          </a>
-
-          <!-- LinkedIn -->
-          <a href="https://www.linkedin.com/in/YOUR_USERNAME/"
-            target="_blank" rel="noopener noreferrer"
-            aria-label="LinkedIn" title="LinkedIn">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="currentColor"
-                      d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.9H4.96V9.33h2.97v9.57ZM6.44 8.02a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44ZM19.04 18.9h-2.97v-4.66c0-1.11-.02-2.53-1.54-2.53-1.54 0-1.78 1.2-1.78 2.45v4.74H9.78V9.33h2.85v1.31h.04c.4-.75 1.37-1.54 2.82-1.54 3.01 0 3.55 1.98 3.55 4.56v5.24Z"/>
-              </svg>
-          </a>
-
-          <!-- Email -->
-          <a href="mailto:sharathdevadiga130@gmail.com"
-            aria-label="Email" title="Email">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="none" stroke="currentColor"
-                      stroke-width="1.8" stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M3 5.5h18v13H3z M3.5 6l8.5 7 8.5-7"/>
-              </svg>
-          </a>
-
+        <a href="https://github.com/Sharath1225" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.76 2.03 3.08 1.55.1-.73.4-1.22.7-1.5-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.1-1.45 3.04-1.15 3.04-1.15.61 1.54.23 2.67.12 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.1 5.52.4.35.75 1.02.75 2.06V22c0 .29.2.63.76.52A11.1 11.1 0 0 0 12 .9Z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/sharath-sharath" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.9H4.96V9.33h2.97v9.57ZM6.44 8.02a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44ZM19.04 18.9h-2.97v-4.66c0-1.11-.02-2.53-1.54-2.53-1.54 0-1.78 1.2-1.78 2.45v4.74H9.78V9.33h2.85v1.31h.04c.4-.75 1.37-1.54 2.82-1.54 3.01 0 3.55 1.98 3.55 4.56v5.24Z"/></svg>
+        </a>
+        <a href="mailto:sharathdevadiga130@gmail.com" aria-label="Email" title="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 5.5h18v13H3z M3.5 6l8.5 7 8.5-7"/></svg>
+        </a>
       </div>
-
     </div>
   </section>
 
@@ -826,11 +584,8 @@
     <div class="palette__backdrop" data-close></div>
     <div class="palette__panel" role="dialog" aria-modal="true" aria-label="Command palette">
       <div class="palette__input-wrap">
-        <svg class="palette__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-          <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
-        </svg>
-        <input class="palette__input" id="paletteInput" type="text"
-               placeholder="Jump to a section, or run a command…" autocomplete="off" spellcheck="false" />
+        <svg class="palette__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="palette__input" id="paletteInput" type="text" placeholder="Jump to a section, or run a command…" autocomplete="off" spellcheck="false" />
         <kbd class="palette__kbd">ESC</kbd>
       </div>
       <ul class="palette__list" id="paletteList"></ul>
@@ -846,10 +601,7 @@
   <footer class="statusbar" id="statusbar" aria-hidden="true">
     <div class="statusbar__group">
       <span class="statusbar__branch">
-        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-          <circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/>
-          <path d="M6 8.5v7M8.5 6h4a3 3 0 0 1 3 3v.5"/>
-        </svg>
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 8.5v7M8.5 6h4a3 3 0 0 1 3 3v.5"/></svg>
         main
       </span>
       <span class="statusbar__sep">·</span>
@@ -877,64 +629,14 @@
           <h3 class="cert-modal__title" id="certModalTitle"></h3>
         </div>
         <div class="cert-modal__actions">
-          <a class="cert-modal__open" id="certModalOpen" target="_blank" rel="noopener">
-            Open in new tab
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M7 17 17 7M9 7h8v8"/>
-            </svg>
-          </a>
+          <a class="cert-modal__open" id="certModalOpen" target="_blank" rel="noopener">Open in new tab <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
           <button class="cert-modal__close" id="certModalClose" aria-label="Close">×</button>
         </div>
       </div>
       <div class="cert-modal__viewer" id="certModalViewer"></div>
     </div>
   </div>
-  
-  <!-- FLOATING DEV SVG ACCENTS -->
-<div class="float-svg float-svg--code" aria-hidden="true">
-  <svg viewBox="0 0 120 120" width="120" height="120">
-    <path d="M40 40 20 60l20 20" class="fs-stroke"/>
-    <path d="M80 40l20 20-20 20" class="fs-stroke"/>
-    <path d="M68 32 52 88" class="fs-stroke fs-stroke--accent"/>
-  </svg>
-</div>
 
-<div class="float-svg float-svg--terminal" aria-hidden="true">
-  <svg viewBox="0 0 120 80" width="120" height="80">
-    <rect x="2" y="2" width="116" height="76" rx="10" class="fs-frame"/>
-    <circle cx="16" cy="14" r="3" class="fs-dot fs-dot--r"/>
-    <circle cx="26" cy="14" r="3" class="fs-dot fs-dot--y"/>
-    <circle cx="36" cy="14" r="3" class="fs-dot fs-dot--g"/>
-    <path d="M16 36l8 8-8 8" class="fs-stroke fs-stroke--accent"/>
-    <rect x="30" y="46" width="14" height="3" rx="1.5" class="fs-cursor"/>
-    <path d="M52 36h44M52 46h32M52 56h40" class="fs-line"/>
-  </svg>
-</div>
-
-<div class="float-svg float-svg--nodes" aria-hidden="true">
-  <svg viewBox="0 0 120 120" width="120" height="120">
-    <g class="fs-nodes">
-      <circle cx="20" cy="30" r="3" class="fs-node"/>
-      <circle cx="60" cy="20" r="3" class="fs-node"/>
-      <circle cx="100" cy="40" r="3" class="fs-node"/>
-      <circle cx="40" cy="80" r="3" class="fs-node"/>
-      <circle cx="90" cy="90" r="3" class="fs-node"/>
-      <line x1="20" y1="30" x2="60" y2="20" class="fs-edge"/>
-      <line x1="60" y1="20" x2="100" y2="40" class="fs-edge"/>
-      <line x1="20" y1="30" x2="40" y2="80" class="fs-edge"/>
-      <line x1="40" y1="80" x2="90" y2="90" class="fs-edge"/>
-      <line x1="100" y1="40" x2="90" y2="90" class="fs-edge"/>
-    </g>
-  </svg>
-</div>
-
-<div class="float-svg float-svg--hex" aria-hidden="true">
-  <svg viewBox="0 0 120 120" width="120" height="120">
-    <polygon points="60,8 104,32 104,88 60,112 16,88 16,32" class="fs-hex"/>
-    <polygon points="60,32 84,46 84,74 60,88 36,74 36,46" class="fs-hex fs-hex--inner"/>
-    <circle cx="60" cy="60" r="4" class="fs-node"/>
-  </svg>
-</div>
   <script src="script.js"></script>
 </body>
 </html>
